@@ -1,0 +1,129 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Python Logs
+*.log
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
+
+# MyPy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Node / React / Vite
+# =========================
+frontend/node_modules/
+node_modules/
+
+frontend/dist/
+dist/
+
+frontend/.vite/
+.vite/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Uploads / Generated Files
+# =========================
+data/uploads/*
+!data/uploads/.gitkeep
+
+data/outputs/*
+!data/outputs/.gitkeep
+
+# FAISS Vector Index
+data/faiss_index/*
+!data/faiss_index/.gitkeep
+
+# Raw CUAD Dataset
+data/cuad_raw/*
+!data/cuad_raw/.gitkeep
+
+# Generated DOCX
+*.docx
+
+# PDFs uploaded by users
+*.pdf
+
+# =========================
+# HuggingFace Cache
+# =========================
+.cache/
+huggingface/
+hf_cache/
+
+# =========================
+# LangGraph
+# =========================
+langgraph.db
+langgraph.sqlite
+*.sqlite
+*.db
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Build / Temp
+# =========================
+build/
+temp/
+tmp/
+
+# =========================
+# Coverage
+# =========================
+coverage/
+coverage.xml
+
+# =========================
+# Misc
+# =========================
+*.bak
+*.tmp
+*.orig
