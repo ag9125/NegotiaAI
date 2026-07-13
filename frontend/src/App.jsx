@@ -1,122 +1,69 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Sparkles, AlertCircle } from "lucide-react";
+import { useStore } from "./store";
+import { useAgentStream } from "./useAgentStream";
+import Uploader from "./components/Uploader";
+import AgentTrace from "./components/AgentTrace";
+import ClauseCards from "./components/ClauseCards";
+import ApprovalPanel from "./components/ApprovalPanel";
+import ResultPanel from "./components/ResultPanel";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const { sessionId, status, error } = useStore();
+  const { sendApprovals } = useAgentStream(sessionId);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="min-h-screen">
+      {/* Header */}
+      <header className="border-b border-slate-800 px-6 py-4 bg-slate-950/50 backdrop-blur sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center">
+            <Sparkles className="w-5 h-5 text-slate-950" />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold">NegotiaAI</h1>
+            <p className="text-xs text-slate-400">
+              Multi-Agent Contract Negotiation Copilot
+            </p>
+          </div>
+          <div className="ml-auto flex items-center gap-2 text-xs text-slate-500">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            {sessionId ? `Session: ${sessionId}` : "Ready"}
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      {/* Main */}
+      <main className="max-w-7xl mx-auto px-6 py-8 space-y-6">
+        {error && (
+          <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/50 rounded-lg p-4 text-red-300">
+            <AlertCircle className="w-5 h-5 flex-shrink-0" />
+            <div>
+              <div className="font-semibold">Error</div>
+              <div className="text-sm">{error}</div>
+            </div>
+          </div>
+        )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {!sessionId && <Uploader />}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {sessionId && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 space-y-6">
+              {status === "hitl" && <ApprovalPanel onSubmit={sendApprovals} />}
+              {status === "done" && <ResultPanel />}
+              {status !== "hitl" && status !== "done" && <ClauseCards />}
+            </div>
+            <div className="space-y-6">
+              <AgentTrace />
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-800 px-6 py-4 mt-12 text-center text-xs text-slate-500">
+        Built with LangGraph · Groq · CUAD Dataset · React
+      </footer>
+    </div>
+  );
 }
-
-export default App

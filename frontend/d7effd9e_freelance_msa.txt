@@ -1,0 +1,23 @@
+FREELANCE MASTER SERVICES AGREEMENT
+
+This Agreement is entered between ACME Startup Inc. ("Client") and Designer ("Contractor").
+
+1. SERVICES: Contractor shall provide UI/UX design services as specified in Statements of Work.
+
+2. PAYMENT TERMS: Client shall pay all invoices within ninety (90) days of receipt. Late payments incur no penalty.
+
+3. INTELLECTUAL PROPERTY: All work product, including derivative works, pre-existing tools, methodologies, and any concepts developed during the term of this Agreement, shall be the sole and exclusive property of Client in perpetuity.
+
+4. NON-COMPETE: For a period of three (3) years following termination, Contractor shall not provide design services to any company operating in any similar industry anywhere in the world.
+
+5. INDEMNIFICATION: Contractor shall indemnify, defend, and hold harmless Client from any and all claims, damages, losses, and expenses without limitation.
+
+6. TERMINATION: Client may terminate this Agreement at any time without cause with no notice. Contractor must provide sixty (60) days written notice.
+
+7. CONFIDENTIALITY: Contractor agrees to maintain confidentiality of Client information indefinitely.
+
+8. GOVERNING LAW: This Agreement shall be governed by the laws of Delaware.
+
+9. AUTO-RENEWAL: This Agreement automatically renews for successive one-year terms unless terminated with 180 days notice.
+
+10. LIABILITY: Contractor's liability under this Agreement is unlimited.
