@@ -1,7 +1,7 @@
 import os, json, re
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
-
+from langchain_ollama import ChatOllama
 load_dotenv()
 
 def get_llm(temperature: float = 0.2):

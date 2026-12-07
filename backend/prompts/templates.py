@@ -8,7 +8,7 @@ Given a contract, extract ALL substantive clauses. For each clause:
 Return ONLY valid JSON in this exact format:
 {{"clauses": [{{"id": 1, "type": "Payment_Terms", "text": "..."}}]}}
 
-CONTRACT:
+CONTRACT: 
 {contract_text}
 """
 
